@@ -132,8 +132,9 @@ class Workshop4AuthorizationTest extends TestCase
             ->assertRedirect();
 
         $this->actingAs($second)
-            ->get(route('students.index'))
-            ->assertSee('Shared Student');
+            ->getJson(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Shared Student']);
     }
 
     public function test_course_seeder_creates_ten_owned_courses_per_user_without_duplicates(): void

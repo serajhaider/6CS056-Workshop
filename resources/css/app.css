@@ -306,6 +306,38 @@ tbody tr:hover {
     text-align: center;
 }
 
+.search-panel {
+    display: grid;
+    gap: 6px;
+    max-width: 420px;
+    margin-bottom: 18px;
+}
+
+.search-panel label {
+    font-weight: 600;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.pagination .button:disabled {
+    border-color: #cbd5e1;
+    background: #e5e7eb;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+#student-page {
+    min-width: 64px;
+    text-align: center;
+    font-weight: 700;
+}
+
 .form-panel,
 .details {
     max-width: 650px;

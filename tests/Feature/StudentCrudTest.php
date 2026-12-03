@@ -29,7 +29,7 @@ class StudentCrudTest extends TestCase
         ];
 
         $this->get(route('students.index'))
-            ->assertSee('No students found.');
+            ->assertSee('Loading students...');
 
         $this->get(route('students.create'))
             ->assertSee('Date of birth')
@@ -53,8 +53,9 @@ class StudentCrudTest extends TestCase
             ->assertSee('Alex Morgan')
             ->assertSee('12 College Road');
 
-        $this->get(route('students.index'))
-            ->assertSee('alex@example.com');
+        $this->get(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['email' => 'alex@example.com']);
 
         $this->get(route('students.edit', $student))
             ->assertSee('value="Alex Morgan"', false);
