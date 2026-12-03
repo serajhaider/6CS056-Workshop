@@ -12,10 +12,29 @@ return new class extends Migration
      */
     public function up(): void
     {
-        DB::table('courses')->delete();
+        $hasExistingCourses = DB::table('courses')->exists();
+        $ownerIds = $hasExistingCourses
+            ? DB::table('users')->orderBy('id')->pluck('id')
+            : collect();
+
+        if ($hasExistingCourses && $ownerIds->count() !== 1) {
+            throw new RuntimeException(
+                'Existing courses need an owner. Assign them to a user before running this migration.'
+            );
+        }
 
         Schema::table('courses', function (Blueprint $table) {
-            $table->foreignId('user_id')->after('id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->nullable()->after('id')->constrained()->cascadeOnDelete();
+        });
+
+        if ($hasExistingCourses) {
+            DB::table('courses')->whereNull('user_id')->update([
+                'user_id' => $ownerIds->first(),
+            ]);
+        }
+
+        Schema::table('courses', function (Blueprint $table) {
+            $table->unsignedBigInteger('user_id')->nullable(false)->change();
         });
     }
 
