@@ -1,9 +1,9 @@
 @php($student ??= new \App\Models\Student())
 
 @if ($errors->any())
-    <div class="notice notice-error" role="alert">
-        <p>Please correct the following errors:</p>
-        <ul>
+    <div class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <p class="font-semibold">Please correct the following errors:</p>
+        <ul class="mt-2 list-disc pl-5">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
@@ -11,44 +11,26 @@
     </div>
 @endif
 
-<form class="form-panel" action="{{ $action }}" method="POST">
+<form class="w-full max-w-2xl rounded-xl border border-gray-200 bg-white p-4 shadow-md sm:p-6 lg:p-8" action="{{ $action }}" method="POST">
     @csrf
     @if ($method !== 'POST')
         @method($method)
     @endif
 
-    <div class="form-field">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" value="{{ old('name', $student->name) }}" required maxlength="255">
-    </div>
+    <div class="grid gap-5">
+    <x-form-input label="Name" name="name" :value="$student->name" required maxlength="255" />
 
-    <div class="form-field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" value="{{ old('email', $student->email) }}" required maxlength="255">
-    </div>
+    <x-form-input label="Email" name="email" type="email" :value="$student->email" required maxlength="255" />
 
-    <div class="form-field">
-        <label for="phone">Phone</label>
-        <input id="phone" name="phone" type="text" value="{{ old('phone', $student->phone) }}" required maxlength="20">
-    </div>
+    <x-form-input label="Phone" name="phone" :value="$student->phone" required maxlength="20" />
 
-    <div class="form-field">
-        <label for="address">Address <span class="muted">(optional)</span></label>
-        <textarea id="address" name="address" rows="3" maxlength="500">{{ old('address', $student->address) }}</textarea>
-    </div>
+    <x-form-textarea label="Address (optional)" name="address" :value="$student->address" rows="3" maxlength="500" />
 
-    <div class="form-field">
-        <label for="date_of_birth">Date of birth <span class="muted">(optional)</span></label>
-        <input
-            id="date_of_birth"
-            name="date_of_birth"
-            type="date"
-            value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
-        >
-    </div>
+    <x-form-input label="Date of birth (optional)" name="date_of_birth" type="date" :value="$student->date_of_birth?->format('Y-m-d')" />
 
-    <div class="form-actions">
-        <button class="button" type="submit">{{ $method === 'POST' ? 'Create student' : 'Save changes' }}</button>
-        <a class="button button-secondary" href="{{ route('students.index') }}">Cancel</a>
+    <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center">
+        <a class="inline-flex min-h-11 items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 no-underline hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="{{ route('students.index') }}">Cancel</a>
+        <button class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-blue-600 bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" type="submit">{{ $method === 'POST' ? 'Create student' : 'Save changes' }}</button>
+    </div>
     </div>
 </form>
