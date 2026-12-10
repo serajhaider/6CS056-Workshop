@@ -53,6 +53,8 @@
 │   │   └── DatabaseSeeder.php
 │   ├── .gitignore
 │   └── database.sqlite
+├── docs
+│   └── workshop6-report.md
 ├── public
 │   ├── .htaccess
 │   ├── favicon.ico
@@ -68,7 +70,11 @@
 │       │   ├── login.blade.php
 │       │   └── register.blade.php
 │       ├── components
+│       │   ├── alert.blade.php
 │       │   ├── footer.blade.php
+│       │   ├── form-input.blade.php
+│       │   ├── form-select.blade.php
+│       │   ├── form-textarea.blade.php
 │       │   └── navbar.blade.php
 │       ├── course
 │       │   ├── create.blade.php
@@ -108,10 +114,13 @@
 │   │   │   ├── .gitignore
 │   │   │   ├── 03c1fe6c7dae0dcab665d9f16c2d695a.php
 │   │   │   ├── 05a27517907996c9cb55525826fc4b8c.php
+│   │   │   ├── 07a215d4b4a9aaafbbe13238417b43c4.php
 │   │   │   ├── 07f12ae70283f119192ce691fa92d483.php
 │   │   │   ├── 0c1de47b08bc4ba3763852b194f12f7b.php
 │   │   │   ├── 0e99aad34d56edda4728d74b71c3ac83.php
+│   │   │   ├── 0f2c1dd4d1f26cf71882dbe58bf770aa.php
 │   │   │   ├── 145aaee0eb23920ebeac8fe87bef6d55.php
+│   │   │   ├── 16ba16eaf3b630778477a05b407aab60.php
 │   │   │   ├── 1942f46adb6ee4220e8f8f19dbbdebd6.php
 │   │   │   ├── 1a8f7c05a7f18c701f5d916f7f57e5db.php
 │   │   │   ├── 1bab76c73200b1b575505f8f0963fc33.php
@@ -119,37 +128,57 @@
 │   │   │   ├── 1ed56ac9539407eee9a371b703106c12.php
 │   │   │   ├── 21277c25a335dd0f51ab34a2f6438f22.php
 │   │   │   ├── 249582b3a0675058544ccc6f83ac86be.php
+│   │   │   ├── 289d720c950e1155edf4581e1d73ac8d.php
+│   │   │   ├── 2af9432fe0b94cd7f4ffd25c17e25b9e.php
+│   │   │   ├── 2c3aed5eff7bb69b7644369c69800fd2.php
 │   │   │   ├── 36f589fbc03673c6cf9e3ab6ad4c0324.php
 │   │   │   ├── 3ec8923e27d3729a78965b5a942e1845.php
+│   │   │   ├── 3f906b3293b05580265e1e439ffb3f2a.php
 │   │   │   ├── 459ae5b88cedcadf4d831f7dde18e75b.php
 │   │   │   ├── 47b1405cecbf71900635082e65933784.php
 │   │   │   ├── 4a6b4308efe57d3a444155dbe45fa829.php
 │   │   │   ├── 4a8519e4ee226ffa39d29ded223d244f.php
 │   │   │   ├── 4bed032c3cd0e6721e5b189ea6cdfccf.php
 │   │   │   ├── 52f1e07cb8af2e1e2921cd2e5f696189.php
+│   │   │   ├── 540437739c137d83beda688b7df6520a.php
 │   │   │   ├── 595ef6d83e2527b462920f8687e909ae.php
 │   │   │   ├── 5b5505ecb27facc70d36e3ed4321017d.php
+│   │   │   ├── 5d5f8cf61f04feeced8f7e82001b40bb.php
 │   │   │   ├── 5f1256899ff9f0649d51fd15f20abe84.php
+│   │   │   ├── 60759904192d9ad7bf8b037552b0a96a.php
 │   │   │   ├── 61e20771e26ef09ed141dbb4059de6ea.php
 │   │   │   ├── 623b3179febec3f4689f17038bf38f26.php
 │   │   │   ├── 6b72feb3305d72f39afa3c3dee00beb2.php
 │   │   │   ├── 7171f332d990d5ee4204861558a194d0.php
+│   │   │   ├── 72a965c08bffaf8d6fe86869d63b717e.php
+│   │   │   ├── 768b9a8b8816653b4df7e281c6f8c823.php
 │   │   │   ├── 77f5a38ff76a3dd6da7d9d1b42b52b15.php
+│   │   │   ├── 7d8817db1f92d3b8dcbc155af7427731.php
 │   │   │   ├── 8ad530b3fc7cfe1c60f8640a5eeb74b7.php
 │   │   │   ├── 97e1374cb1e4ade2c766293b6bcaf556.php
+│   │   │   ├── 987685ea6f8a0e1a05ecbf0057b1bb46.php
 │   │   │   ├── 99d2818dee755749e474819baa1ed705.php
 │   │   │   ├── 9f143a024b8957115ea1e3552bbd17b1.php
+│   │   │   ├── a43f270f93228b7ded694436487d472c.php
 │   │   │   ├── a7eb7057566332027890e24728d97f86.php
+│   │   │   ├── a8efa5f8d04bc610609db38398571127.php
 │   │   │   ├── b34ce0091e583fcca8994f22e0af3c81.php
+│   │   │   ├── b364b64774efd07f690d9ced306cae74.php
 │   │   │   ├── b4c773f5c12d230114684a498c064d11.php
 │   │   │   ├── b5239ab05d9c1ba0cdcb0fcceed4ba74.php
+│   │   │   ├── b57a03d6652e55dfccd996a1f545b1b4.php
+│   │   │   ├── b6d349ce74b07112e53ce4a96eda8ba6.php
 │   │   │   ├── b960a492809f3ca352038ce1bb5565a7.php
 │   │   │   ├── bad193fd4a5b5876ffa76c511cbdb729.php
 │   │   │   ├── bae76271bd72fcd4ab2b1d76805ff0f4.php
 │   │   │   ├── beaf265cb5a3f1f702d45a17b1afa08a.php
 │   │   │   ├── c0824b56e6ad8458de985eecf3cee74f.php
+│   │   │   ├── c2804e28f3455ff4616008e479e0f761.php
 │   │   │   ├── c54304a9b17ac10921b346223e6cf614.php
+│   │   │   ├── c63b631d1de72e43d9239f33c8266986.php
+│   │   │   ├── c7bd3ec2ecfca3a2798232495a01f3c0.php
 │   │   │   ├── c8adcc70c20b3488f09ed18976a2def1.php
+│   │   │   ├── c94b5dc46a04fed2bd884ee317094547.php
 │   │   │   ├── d0362e3b896c704626efc60156851e8a.php
 │   │   │   ├── d084cd7c34f1eab58871c07b65e03028.php
 │   │   │   ├── d0cfe60fb3398f274125458379556e8c.php
@@ -159,11 +188,13 @@
 │   │   │   ├── df1a37fdc0603f3de896188d34615bef.php
 │   │   │   ├── df889f3a9875983cfe3bcf12ee47113c.php
 │   │   │   ├── e86be91724a3cef44fb1fe669e588f81.php
+│   │   │   ├── eaea87db0873ee5d47196390e363e42c.php
 │   │   │   ├── eb208cb52a705b2056013ced863100b9.php
 │   │   │   ├── f2b5bfce97b685be8bec9e48ac625910.php
 │   │   │   ├── f7ddae6d7fb175395849e163aac1b733.php
 │   │   │   ├── f99df2dc8318df05a66ecaf7c7195a97.php
-│   │   │   └── fc5186869fdd1680e990aea64bad9c91.php
+│   │   │   ├── fc5186869fdd1680e990aea64bad9c91.php
+│   │   │   └── fcdcf1a2d9bc3d732b6017514d1ddeb2.php
 │   │   └── .gitignore
 │   ├── logs
 │   │   ├── .gitignore
@@ -11204,4 +11235,5 @@
 ├── package.json
 ├── phpunit.xml
 ├── README.md
+├── structure.md
 └── vite.config.js
